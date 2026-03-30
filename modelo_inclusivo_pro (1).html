@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo Inclusivo - Refrigeración Solar</title>
+
+<style>
+:root {
+  --bg:#4DB6AC;
+  --accent:#FFC857;
+  --dark:#1f2d3d;
+}
+
+body {
+  margin:0;
+  font-family: 'Arial', sans-serif;
+  background: var(--bg);
+  color:white;
+  line-height:1.6;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+  align-items:center;
+}
+
+nav a {
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+section {
+  padding:60px 20px;
+  max-width:1000px;
+  margin:auto;
+}
+
+h1,h2 {
+  font-weight:bold;
+}
+
+.hero {
+  text-align:center;
+}
+
+.button {
+  padding:12px 20px;
+  background:var(--accent);
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.cards {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.card {
+  background:white;
+  color:#333;
+  padding:20px;
+  border-radius:12px;
+  flex:1;
+  min-width:250px;
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  background:#333;
+}
+
+/* Accessibility */
+.high-contrast {
+  background:black !important;
+  color:yellow !important;
+}
+
+button:focus, a:focus {
+  outline:3px solid yellow;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Refrigeración Solar</h1>
+<nav>
+<a href="#solucion">Solución</a>
+<a href="#modelo">Modelo</a>
+<a href="#impacto">Impacto</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Transformamos la pérdida en ganancia</h2>
+<p>Refrigeración solar accesible para comunidades rurales</p>
+<button class="button" onclick="leerTexto()">🔊 Escuchar</button>
+</section>
+
+<section id="solucion">
+<h2>Problema y Solución</h2>
+<div class="cards">
+<div class="card">
+<h3>Problema</h3>
+<p>Hasta el 40% de productos se pierde por falta de refrigeración.</p>
+</div>
+<div class="card">
+<h3>Solución</h3>
+<p>Sistema modular de refrigeración solar sin electricidad.</p>
+</div>
+</div>
+</section>
+
+<section id="modelo">
+<h2>Modelo de Ingresos</h2>
+<div class="cards">
+<div class="card">
+<h3>Micro-Leasing</h3>
+<p>Pago mensual bajo. Propiedad en 24 meses.</p>
+</div>
+<div class="card">
+<h3>Enfría y Paga</h3>
+<p>Pago por uso según kilos refrigerados.</p>
+</div>
+</div>
+</section>
+
+<section id="impacto">
+<h2>Impacto</h2>
+<p>Reducimos pérdidas, aumentamos ingresos y fortalecemos comunidades.</p>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<form>
+<label>Nombre</label><br>
+<input type="text"><br><br>
+<label>Comunidad</label><br>
+<input type="text"><br><br>
+<button class="button">Enviar</button>
+</form>
+</section>
+
+<section>
+<h2>Accesibilidad</h2>
+<button class="button" onclick="toggleContrast()">🌗 Alto contraste</button>
+<button class="button" onclick="aumentarTexto()">🔍 Aumentar texto</button>
+</section>
+
+<footer>
+<p>© 2026 Modelo Inclusivo</p>
+</footer>
+
+<script>
+function toggleContrast(){
+ document.body.classList.toggle("high-contrast");
+}
+
+function aumentarTexto(){
+ document.body.style.fontSize = "larger";
+}
+
+function leerTexto(){
+ let texto = document.body.innerText;
+ let speech = new SpeechSynthesisUtterance(texto);
+ speech.lang = "es-MX";
+ speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
